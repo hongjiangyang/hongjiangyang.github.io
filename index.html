@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hongjiang Yang | Neural Circuits, Behavior, and Computational Analysis</title>
     <meta name="description" content="Hongjiang Yang, Associate Investigator at Shenzhen Medical Academy of Research and Translation. Neural mechanisms of complex behavior, in vivo recording, imaging, data analysis, and computational modeling.">
-    <link rel="preload" as="image" href="assets/neural-hero.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/neural-hero-mobile.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
-    <link rel="stylesheet" href="style.css?v=about-work-photo-1">
+    <link rel="preload" as="image" href="assets/dendrite.webp">
+    <link rel="stylesheet" href="style.css?v=dendrite-1">
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#top">Hongjiang Yang</a>
-      <nav class="nav" aria-label="Primary navigation">
+      <button hidden aria-expanded="false" aria-controls="links">Menu</button>
+      <nav id="links" class="nav" aria-label="Primary navigation">
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
@@ -21,6 +21,23 @@
         <a href="#contact">Contact</a>
       </nav>
     </header>
+    <script>
+      const menu = document.querySelector('header button')
+      menu.hidden = false
+      function expand(open) {
+        menu.setAttribute('aria-expanded', String(open))
+        menu.textContent = open ? 'Close ×' : 'Menu ☰'
+      }
+      expand(false)
+      menu.onclick = () => expand(menu.getAttribute('aria-expanded') !== 'true')
+      document.querySelector('nav').onclick = () => expand(false)
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          expand(false)
+          menu.focus()
+        }
+      })
+    </script>
 
     <main id="top">
       <section class="hero" aria-label="Introduction">
@@ -28,11 +45,9 @@
         <div class="hero-content">
           <p class="eyebrow">Neural circuits, behavior, and computation</p>
           <h1>Hongjiang Yang</h1>
-          <p class="hero-text">
-            Associate Investigator at Shenzhen Medical Academy of Research and Translation.
-            Studying the neural mechanisms of complex behavior with high-throughput in vivo
-            recording, imaging, data analysis, and computational modeling.
-          </p>
+          <div lang="zh">阳弘江</div>
+          <p class="question">How do neural circuits give rise to complex behavior?</p>
+          <p class="role">Associate Investigator<br>Shenzhen Medical Academy of Research and Translation</p>
           <div class="hero-actions">
             <a href="#publications">Selected Publications</a>
             <a href="brain-atlas/">Explore Brain Atlas</a>
@@ -48,10 +63,7 @@
             <img class="about-portrait" src="assets/portrait-640.jpg" alt="Hongjiang Yang speaking at an academic event" width="640" height="703" loading="eager" decoding="async">
           </div>
           <div class="prose about-biography">
-            <picture class="about-work-photo" aria-hidden="true">
-              <source media="(max-width: 900px)" srcset="assets/work-photo-mobile.webp">
-              <img src="assets/work-photo.webp" alt="" width="1279" height="1313" loading="lazy" decoding="async">
-            </picture>
+
             <p>
               Hongjiang Yang is an Associate Investigator at the Shenzhen Medical Academy
               of Research and Translation. His research focuses on using high-throughput
@@ -65,7 +77,7 @@
               Researcher at the Shenzhen Institute of Advanced Technology and a visiting
               scholar at the Southern University of Science and Technology.
             </p>
-            <p class="cn">
+            <p class="cn" lang="zh">
               阳弘江，现任深圳医学科学院副研究员，致力于利用高通量在体记录技术解析复杂行为的神经机制。
               研究结合先进的成像、数据分析与计算建模方法，揭示神经活动与行为之间的多尺度联系。
             </p>
@@ -77,16 +89,21 @@
         <div class="section-inner">
           <p class="section-kicker">Research</p>
           <h2>Research Interests</h2>
-          <div class="pill-grid">
-            <span>Neural mechanisms of complex behavior</span>
-            <span>High-throughput in vivo neural recording</span>
-            <span>Miniscope calcium imaging</span>
-            <span>Neural population dynamics</span>
-            <span>Behavior quantification</span>
-            <span>Computational modeling</span>
-            <span>Multiscale neural-behavior links</span>
-            <span>Data analysis tools</span>
+          <div class="topics">
+            <div><picture class="about-work-photo" >
+              <source media="(max-width: 900px)" srcset="assets/work-photo-mobile.webp">
+              <img src="assets/work-photo.webp" alt="Hongjiang Yang at work" width="1279" height="1313" loading="lazy" decoding="async">
+            </picture></div>
+            <div>
+              <article><h3>Neural circuits &amp; behavior</h3>
+                <p>Neural mechanisms of complex behavior · Behavior quantification · Multiscale neural-behavior links</p></article>
+              <article><h3>Neural population dynamics</h3>
+                <p>High-throughput in vivo neural recording · Miniscope calcium imaging</p></article>
+              <article><h3>Computational neuroscience</h3>
+                <p>Computational modeling · Data analysis tools</p></article>
+            </div>
           </div>
+          <p class="methods">Studying the neural mechanisms of complex behavior with high-throughput in vivo recording, imaging, data analysis, and computational modeling.</p>
         </div>
       </section>
 
@@ -98,26 +115,26 @@
             <article class="publication">
               <p class="pub-year">2024</p>
               <h3>Early and late place cells during postnatal development of the hippocampus</h3>
-              <p>Wang, C.#, Yang, H.#, Chen, S., Wang, C., and Chen, X.</p>
+              <p>Wang, C.#, <strong>Yang, H.#</strong>, Chen, S., Wang, C., and Chen, X.</p>
               <p><em>Nature Communications</em>, 15, 10075.</p>
-              <a href="https://doi.org/10.1038/s41467-024-54320-z">https://doi.org/10.1038/s41467-024-54320-z</a>
+              <a href="https://doi.org/10.1038/s41467-024-54320-z">DOI ↗ 10.1038/s41467-024-54320-z</a>
             </article>
 
             <article class="publication">
               <p class="pub-year">2018</p>
               <h3>Ultrafast fragmentation dynamics of triply charged carbon dioxide</h3>
-              <p>Yang, H.#, Wang, E., Dong, W., Gong, M., Shen, Z., Tang, Y., Shan, X., and Chen, X.</p>
+              <p><strong>Yang, H.#</strong>, Wang, E., Dong, W., Gong, M., Shen, Z., Tang, Y., Shan, X., and Chen, X.</p>
               <p><em>Physical Review A</em>, 97, 052703.</p>
-              <a href="https://doi.org/10.1103/PhysRevA.97.052703">https://doi.org/10.1103/PhysRevA.97.052703</a>
+              <a href="https://doi.org/10.1103/PhysRevA.97.052703">DOI ↗ 10.1103/PhysRevA.97.052703</a>
               <p class="pub-note">Part of my Ph.D. research, this work established a new paradigm in molecular fragmentation research by turning final-state snapshots into statistical reconstructions of ultrafast chemical-bond rupture.</p>
             </article>
 
             <article class="publication">
               <p class="pub-year">2018</p>
               <h3>Two-body fragmentation of OCS3+: an ab initio molecular dynamics simulation study</h3>
-              <p>Yang, H.#, Gong, M., Dong, W., Shen, Z., Wang, E., and Chen, X.</p>
+              <p><strong>Yang, H.#</strong>, Gong, M., Dong, W., Shen, Z., Wang, E., and Chen, X.</p>
               <p><em>Journal of Physics B: Atomic, Molecular and Optical Physics</em>, 51, 245201.</p>
-              <a href="https://doi.org/10.1088/1361-6455/aaecfe">https://doi.org/10.1088/1361-6455/aaecfe</a>
+              <a href="https://doi.org/10.1088/1361-6455/aaecfe">DOI ↗ 10.1088/1361-6455/aaecfe</a>
             </article>
           </div>
         </div>
@@ -130,6 +147,7 @@
             <h2>Explore the Brain</h2>
             <p class="atlas-description">Find brain regions by name, explore their three-dimensional anatomy, and adjust transparency and shared glow.</p>
             <a class="atlas-button" href="brain-atlas/">Interactive Brain Atlas <span aria-hidden="true">↗</span></a>
+            <a class="quiz" href="science16curiosity/">Science Temperament Quiz ↗</a>
           </div>
           <a class="atlas-preview" href="brain-atlas/" aria-label="Open Interactive Brain Atlas">
             <img src="assets/brain-atlas.png" alt="Transparent mouse brain with highlighted internal brain regions" loading="lazy" decoding="async">

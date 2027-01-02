@@ -26,9 +26,9 @@ h1 { font-size:clamp(60px,6.7vw,108px); letter-spacing:-.045em }
 .hero-actions a:last-child:after { content:" ↗" }
 .section { padding-block:clamp(64px,7vw,112px); scroll-margin-top:72px }
 .section-alt { background:#eaf1ef }
-.two-column,.topics,.atlas-feature,.contact-row { display:grid; grid-template-columns: 4fr 6fr; gap:7vw; align-items:center }
+.two-column,.topics,.contact-row { display:grid; grid-template-columns: 4fr 6fr; gap:7vw; align-items:center }
 .about-portrait { margin-top:32px; max-width:320px }
-.prose,.topics p,.publication p:not(.pub-year),.atlas-description { color:#475965 }
+.prose,.topics p,.publication p:not(.pub-year),.project-description { color:#475965 }
 .cn { border-left:2px solid var(--teal); padding-left:20px; line-height:1.9 }
 .topics,.publication-list { margin-top:40px }
 .topics article,.publication,.contact-links a { border-top:1px solid var(--line); padding-block:24px }
@@ -38,9 +38,8 @@ h1 { font-size:clamp(60px,6.7vw,108px); letter-spacing:-.045em }
 .methods { max-width:800px; margin:36px auto 0; text-align:center; font:italic 23px/1.5 Georgia,serif }
 .publication { padding:32px 0 32px 14%; position:relative }
 .pub-year { position:absolute; left:0; font-size:15px }
-.publication a,.atlas-copy a,.contact-links a { display:block; width:fit-content; margin-top:12px; font-weight:600; font-size:15px; color:var(--teal); overflow-wrap:anywhere }
+.publication a,.project a,.contact-links a { display:block; width:fit-content; margin-top:12px; font-weight:600; font-size:15px; color:var(--teal); overflow-wrap:anywhere }
 .pub-note { max-width:78ch; font-style:italic }
-.atlas-preview { max-width:480px; justify-self:center }
 .contact-links a { width:100%; margin:0 }
 footer { padding-block:16px }
 @media(max-width:950px) {
@@ -53,7 +52,7 @@ footer { padding-block:16px }
   .two-column,.topics { gap:4vw }
 }
 @media(max-width:740px) {
-  .two-column,.topics,.atlas-feature,.contact-row { grid-template-columns:1fr; gap:28px }
+  .two-column,.topics,.contact-row { grid-template-columns:1fr; gap:28px }
   .hero { padding-block:clamp(210px,55vw,320px) 52px }
   .hero-media { height:clamp(260px,70vw,420px); background:linear-gradient(transparent 42%,#020614 99%),url(assets/dendrite.webp) 91% center/cover }
   .hero-content { max-width:none }
@@ -96,12 +95,25 @@ nav a[aria-current] { color:#a3efe2; box-shadow:0 1px #80cabc }
 .topics article p:not(.focus) { font-size:15px }
 .publication a { display:inline-block; margin-right:14px }
 .publication sup { font-size:.67em; color:var(--teal) }
-.explore { display:grid; grid-template-columns:1fr 1fr; gap:6vw; margin-top:48px }
-.explore .atlas-feature { display:flex; flex-direction:column-reverse; justify-content:flex-end; gap:24px; align-items:stretch; border-top:1px solid #b9cecb; padding-top:24px }
-.explore .atlas-preview { max-width:none }
-.explore img { height:clamp(200px,22vw,310px); object-fit:contain }
-.atlas-copy .section-kicker { margin-bottom:10px }
-.atlas-copy h3 { font-size:clamp(29px,3vw,42px) }
+.explore { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(40px,4vw,56px); margin-top:clamp(32px,4vw,52px) }
+.project { position:relative; display:flex; flex-direction:column; align-items:flex-start }
+.project-cover { width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:10px; background:#dce7e5 }
+.project-cover img { height:100%; object-fit:cover }
+.project .section-kicker { margin:24px 0 9px; line-height:20px }
+.project h3 { font-size:clamp(30px,3vw,38px); letter-spacing:-.025em }
+.project-description { margin:14px 0 20px; font-size:clamp(16px,1.25vw,17px); line-height:1.7; text-wrap:pretty }
+.project a { margin-top:auto; padding:5px 0; line-height:1.5 }
+.project a::after { content:""; position:absolute; inset:0; border-radius:10px }
+.project a:focus-visible::after { outline:2px solid var(--teal); outline-offset:7px }
+.project a span { display:inline-block; margin-left:4px }
+@media (prefers-reduced-motion:no-preference) {
+  .project-cover img { transition:transform .5s cubic-bezier(.2,.65,.3,1) }
+  .project a span { transition:transform .3s ease }
+  @media (hover:hover) {
+    .project:hover img { transform:scale(1.025) }
+    .project:hover a span { transform:translate(3px,-3px) }
+  }
+}
 details { margin-top:12px; font-size:14px; color:var(--teal) }
 summary { cursor:pointer; font-weight:600 }
 details svg { display:block; width:100%; max-width:420px; margin:16px 0; color:#146b70 }

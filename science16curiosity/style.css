@@ -12,7 +12,7 @@ header .brand{color:#195954;letter-spacing:.02em}
 .panorama{background:url(assets/stories.webp) center var(--pos,60%) / 100% 603% no-repeat;aspect-ratio:4.04;border-radius:12px}
 .cover .panorama{aspect-ratio:2.45;background-size:auto 605%;border-radius:2px}
 #crew{display:flex;gap:0;align-items:end;padding:12px 0}
-.portrait{display:block;width:100%;aspect-ratio:1;background:url(assets/people.webp) var(--x) var(--y) / 400% 400% no-repeat;mix-blend-mode:multiply}
+.portrait{display:block;width:100%;aspect-ratio:1;background:url(assets/crew7.webp) var(--x) var(--y) / 400% 400% no-repeat;mix-blend-mode:multiply}
 #crew .portrait{width:25%}
 #modal-content .portrait{max-width:190px;margin:auto}
 .type-tile .portrait{margin-bottom:14px}
@@ -44,3 +44,42 @@ header .brand{color:#195954;letter-spacing:.02em}
  .sticky{padding-top:8px}
 }
 @media(prefers-reduced-motion:reduce){.type-tile{transition:none}}
+
+/* V7 • illustrated field guide */
+:root{--book:"Songti SC","STSong","SimSun",serif}
+h1,h2,.family-group h3,.type-tile b{font-family:var(--book)}
+header{border-bottom:1px solid #163d3620}
+.hero{grid-template-columns:4fr 6fr;gap:4%;min-height:0;padding:clamp(46px,7vw,108px) 0}
+.hero h1{font-size:clamp(32px,4.25vw,62px);line-height:1.26;letter-spacing:-.045em}
+.hero .cover{padding:0;transform:none;border-radius:50% 50% 6px 6px / 29% 29% 6px 6px;overflow:hidden;box-shadow:0 16px 34px #59390918;outline:1px solid #bb934b88;outline-offset:6px}
+.hero .cover img{display:block;aspect-ratio:1.42;object-fit:cover}
+.hero-art span{letter-spacing:.15em}
+.method,.record{border-block:1px solid #c9c8b9;padding:20px 0;margin:20px 0}
+.method summary{cursor:pointer;color:#235950;font-weight:bold}
+.method li{margin-bottom:12px;line-height:1.7}
+.family-group h3{letter-spacing:.08em}
+.type-tile .portrait{transform:scale(.91)}
+.type-tile:hover .portrait{transform:scale(.96)}
+#trail{position:relative;margin:22px 0;justify-content:space-between;gap:0}
+#trail:before{content:"";position:absolute;top:14px;left:8%;right:8%;border-top:1px dashed #b89970}
+#trail button{position:relative;background:transparent;flex:1;padding:0;color:#63685e;font-size:13px;opacity:1}
+#trail b{display:grid;place-items:center;margin:0 auto 4px;width:29px;height:29px;border-radius:50%;background:#ede7d9;font:600 14px Georgia}
+#trail .past b{color:white;background:#25675e}
+#trail .here b{color:white;background:#a34e21;outline:1px solid #a34e21;outline-offset:2px}
+#notice:not(:empty){border-left:3px solid #ad6d2e;background:#f7edd9;padding:18px;line-height:1.75;margin:18px 0}
+.record{border-bottom:0;margin:0;padding:12px 0}
+.record small{color:#285d55;font-weight:bold}
+.record .example{font-size:15px;padding:12px 16px;background:#f1efe5;border-radius:8px}
+#revise{margin:14px 12px 14px 0}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;gap:20px;padding:32px 0 12px}
+.hero h1{font-size:clamp(36px,10vw,52px)}
+.hero-art{margin:10px auto}
+.hero .cover img{aspect-ratio:1.78}
+#trail button{min-width:0;font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+.type-tile .portrait{transition:transform .35s}
+#scene,.record{animation:arrive .5s ease-out}
+@keyframes arrive{from{opacity:.55;transform:translateY(6px)}}
+}

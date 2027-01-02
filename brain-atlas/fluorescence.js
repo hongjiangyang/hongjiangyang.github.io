@@ -34,10 +34,10 @@
             (1.0-smoothstep(.19-widthPx,.19+widthPx,length(fract(cell)-.5)));
           ${shell ? `
             float brightness = .32 + .68 * diffuseColor.g;
-            vec3 cyan = mix(vec3(.012,.38,.53),vec3(.32,1.,.94),halo);
-            outgoingLight = cyan * brightness * (.12 + .27*light + 1.55*halo
-              + flGain*(4.0*halo*halo + 7.0*dots) + .08*grain) + .08*outgoingLight;
-            diffuseColor.a *= mix(.52+.48*f,1.,smoothstep(.8,1.,opacity));
+            vec3 cyan = mix(vec3(.009,.40,.46),vec3(.24,1.,.87),halo);
+            outgoingLight = cyan * brightness * (.065 + .19*light + 1.32*halo
+              + flGain*(4.6*halo*halo + 8.5*dots) + .052*grain) + .06*outgoingLight;
+            diffuseColor.a *= mix(.45+.55*f,1.,smoothstep(.8,1.,opacity));
           ` : `
             float energy = flGain * vGlowBoost;
             float reliefFl = .42 + .55*light + .65*halo;
@@ -45,7 +45,7 @@
               outgoingLight = outgoingLight * (.84+.28*light+.42*halo+.55*dots);
             } else {
               outgoingLight = .14*outgoingLight + diffuseColor.rgb *
-                (reliefFl + energy*(1.7+5.*halo+7.*dots+.35*grain));
+                (reliefFl + energy*(1.55+5.4*halo+8.*dots+.27*grain));
               outgoingLight += sqrt(diffuseColor.rgb)*halo*halo*energy*.65;
             }
           `}

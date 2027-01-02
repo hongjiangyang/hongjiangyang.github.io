@@ -51,7 +51,7 @@ const associations={
  DECF:['申雪','赵宏博','金杰·罗杰斯'],
  REMB:['达·芬奇','张衡','阿达·洛夫莱斯'],
  REMF:['特斯拉','居里夫人','巴甫洛夫'],
- DEMB:['沃尔特·迪士尼','蔡国强','蕾切尔·卡森'],
+ DEMB:['沃尔特·迪士尼','谭盾','蕾切尔·卡森'],
  DEMF:['贝聿铭','詹姆斯·卡梅隆','扎哈·哈迪德']
 }
 $('#gallery').onclick=e=>{const b=e.target.closest('[data-type]');if(!b)return;const t=types[+b.dataset.type];modal(`${portrait(t.id)}<p>「${quotes[t.id]}」</p><p>${profiles[t.id][1]}</p><h2>${t.name} · ${code(t)}</h2><p>${t.english} / ${families[t.family].name}</p><p class="associations">让人想起　${associations[code(t)].map(name=>`<span>${name}</span>`).join(" · ")}</p>${axes.map((a,i)=>`<p><b>${t.bits[i]?a.right:a.left}</b>：${a.detail[t.bits[i]]}</p>`).join('')}<p>这些是偏好组合的描述，不是能力或职业适配评价。</p>`);};

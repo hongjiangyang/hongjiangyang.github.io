@@ -9,10 +9,6 @@ function portrait(id){
 }
 const marks=['✥','✧','⚙','◇']
 const quotes='我出门散个步，带回十几个问题。|再小的足迹也有来处。|你的故事，让我看到了另一座城。|我们沿着同一条线索走走看。|两颗远星之间，也可以画一条线。|最后一块拼图，值得多等一会儿。|把你的想法系到我的线头上。|我们从哪里开始意见不同？|我想试试它还能做什么。|只改一点点，再来一遍。|谁想一起试试这个新玩法？|下一步，我们踩在哪里？|给这个点子装上一双翅膀吧。|让每个齿轮都找到它的位置。|一道光也能折出很多种可能。|把我们的想法搭成一座屋。'.split('|')
-const method=`<p>两篇共用四维和角色，按各自的回答独立计分。题目不同，分数不宜直接比较。</p><p>这里描述你在六段故事里怎样探索，不测好奇心强弱、智力或大脑特征。四维与题库为原创，尚未经独立样本信效度验证，不用于筛选或诊断。</p>
-${axes.map(a=>`<p><b>${a.name}</b>　${a.left} ↔ ${a.right}</p>`).join('')}
-<p>每维 9 题，按偏好方向统一换算为 −3 至 +3，相加后除以 27。正负组合对应 16 个角色，零分用补选确定角色，原分不变。</p>
-<p>四维都接近中点时，角色仅供参考。同一位置选满 30 次或中间选满 24 次会出现提醒。这些是阅读辅助规则，未经常模校准。没有标准答案，回答仅保存在当前页面。</p>`
 function toggleTrail(open){
  $('#trail').hidden=!open
  $('#page-label').setAttribute('aria-expanded',String(open))
@@ -35,7 +31,10 @@ const sections=['home','guide','quiz','tie','result'];
 function show(id){if(id!=="home")active=id;$("#switch").hidden=id==="home";sections.forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0);}
 function modal(content){$('#modal-content').innerHTML=content;$('#modal').showModal();}
 $('#close-modal').onclick=()=>$('#modal').close();
-$('#about').onclick=()=>modal(`<h2>关于探索性格测试</h2><p>任选一篇，用 6 段故事中的 36 个选择，描绘四组探索偏好。16 个角色只是便于理解和交流的描述，没有优劣，也不代表固定身份。</p>${method}<p>插画使用 AI 生成。</p><p>不要求填写身份信息；不上传回答，不使用分析或追踪工具。答题仅在当前页面内存中计算，刷新或关闭后清除。本测试不收集反馈。托管平台可能保留常规访问日志。</p>`);
+$('#about').onclick=()=>modal(`<h2>关于测试</h2>
+<p>遇到好奇的事，你喜欢先观察一会儿，还是动手试试？在六段故事里，跟着直觉选择，看看自己习惯怎样探索世界。</p>
+<p>没有标准答案。结果仅供自我探索，不用于心理诊断。</p>
+<p class="muted">回答不会上传，刷新或关闭页面后即清除。</p>`);
 $('#gallery').innerHTML=families.map((f,i)=>`<div class="family-group" style="--accent:${f.color};--bg:${f.bg}"><h3 style="color:${f.color}">${marks[i]}　${f.name}</h3><p>${f.line}</p><div class="type-grid">${types.filter(t=>t.family===i).map(t=>`<button class="type-tile" data-type="${t.id}">${portrait(t.id)}<b>${t.name}</b><small>${code(t)}</small></button>`).join('')}</div></div>`).join('');
 $('#gallery').onclick=e=>{const b=e.target.closest('[data-type]');if(!b)return;const t=types[+b.dataset.type];modal(`${portrait(t.id)}<p>「${quotes[t.id]}」</p><p>${profiles[t.id][1]}</p><h2>${t.name} · ${code(t)}</h2><p>${t.english} / ${families[t.family].name}</p>${axes.map((a,i)=>`<p><b>${t.bits[i]?a.right:a.left}</b>：${a.detail[t.bits[i]]}</p>`).join('')}<p>这些是偏好组合的描述，不是能力或职业适配评价。</p>`);};
 $('#start').onclick=resume;$('#begin').onclick=()=>{show('quiz');render();};

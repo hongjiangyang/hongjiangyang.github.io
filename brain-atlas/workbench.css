@@ -6,7 +6,7 @@
 .wb .brand .brand-mark { color:var(--accent) }
 .wb-actions,.wb-row,.wb-node,.wb-layer label { display:flex;align-items:center;gap:6px }
 .wb-actions { padding:8px 16px;flex-wrap:wrap;border-bottom:1px solid var(--edge) }
-.wb-actions button:nth-child(4){margin-left:auto}
+.wb-actions button:nth-child(5){margin-left:auto}
 .wb-actions button,.wb-panel button,.wb-dialog button { font:500 13px system-ui;color:var(--text);padding:6px 10px;border:1px solid var(--edge);background:var(--panel);border-radius:6px;cursor:pointer }
 .wb-actions button:hover,.wb-panel button:hover,.wb-dialog button:hover { border-color:var(--accent);color:var(--accent) }
 .wb button:disabled { opacity:.46 }
@@ -53,7 +53,7 @@
  .wb .stage { order:-1;height:58vh;min-height:390px;position:relative }
  .wb-actions { padding:6px;justify-content:center }
  .wb-actions button { font-size:12px;padding:7px }
- .wb-actions button:nth-child(4){margin:0}
+ .wb-actions button:nth-child(5){margin:0}
  .wb header { padding:0 10px }
  .wb .brand div span { display:none }
  .wb .brand h1 { font-size:15px }
@@ -65,9 +65,12 @@
 .wb .stage-heading h2 { max-height:66px;overflow:auto;pointer-events:auto }
 @media(max-width:650px){
  .wb-actions { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px }
- .wb-actions button:nth-child(4){margin:0}
- .wb-actions button:last-child{grid-column:span 2}
+ .wb-actions button:nth-child(5){margin:0}
+ .wb-actions .wb-fl{font-size:0;padding-inline:1px}.wb-actions .wb-fl:after{content:"Fluor.";font-size:12px}
  .wb .canvas-host {inset:0 0 40px}
  .wb .stage-heading p {font-size:11px}
  .wb .stage .camera-tools {bottom:66px}
 }
+.wb-actions .wb-fl:before{content:"";display:inline-block;width:7px;height:7px;border:1px solid currentColor;border-radius:50%;margin-right:5px}
+.wb-actions .wb-fl[aria-pressed=true]{color:#93ffea;background:#083037;border-color:#50dcca}
+.wb-actions .wb-fl[aria-pressed=true]:before{background:currentColor;box-shadow:0 0 8px currentColor}

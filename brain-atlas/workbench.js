@@ -168,7 +168,7 @@ function csv(){
 }
 function share(){
  const p=ctx.connection
- const data={species:ctx.species,mode:ctx.mode,state:ctx.state,view:ctx.view,camera:ctx.api.snapshot(),
+ const data={fluorescence:fluorescence.value,species:ctx.species,mode:ctx.mode,state:ctx.state,view:ctx.view,camera:ctx.api.snapshot(),
  regions:ctx.selected.map(r=>[r.key,getStyle(r)]),
  projection:p&&{id:p.experiment.id,metric:p.metric,band:p.band,limit:p.limit,query:p.query,line:p.line}}
  const url=location.href.split('#')[0]+'#v2='+encodeURIComponent(JSON.stringify(data))
@@ -203,9 +203,16 @@ async function restore(){
   })
   await load(items)
  }
- ctx.settings(state);ctx.setView(data.view);ctx.api.restore(camera)
+ setFluorescence(data.fluorescence===true);ctx.settings(state);ctx.setView(data.view);ctx.api.restore(camera)
 }
 
+let fluorescenceButton
+const fluorescence=window.atlasFluorescence.enabled
+function setFluorescence(on){
+ fluorescence.value=on
+ fluorescenceButton.setAttribute('aria-pressed',String(on))
+ ctx.api?.fluorescence()
+}
 function mount(){
  const app=document.querySelector('.app'),ws=app.querySelector('.workspace')
  const panel=el('section',null,'wb-panel')
@@ -222,6 +229,7 @@ function mount(){
  <p>Hongjiang Yang · Interactive anatomy & projection viewer</p>
  <h3>Using the directory</h3>
  <p>Expand branches with +. Click names for details, tick boxes to load surfaces, or click a visible region in 3D. Disabled boxes indicate unavailable meshes or read-only projection mode. Overlapping selections share meshes. The first selected layer controls shared surfaces. Glow multiplies the scene setting.</p>
+ <h3>Fluorescence Mode</h3><p>Simulated surface lighting and texture, unrelated to measured fluorescence or cell locations. Adjust Shared glow intensity. PNG and shared views retain the effect. CSV data are unchanged.</p>
  <h3>Data and processing</h3>
  <p>Mouse · Allen CCF 2017. <a href="https://portal.brain-map.org/">Allen Institute</a>. Compressed OBJ surfaces, transformed for display. Composite labels may represent multiple structures.</p>
  <p>Human · DHBAv2 gyral 2025. Smoothed display surfaces. <a href="human-atlas/provenance.json">Annotation, terminology and processing</a>.</p>
@@ -229,10 +237,13 @@ function mount(){
  <h3>Citation</h3><p>Yang, H. Brain Atlas v2.0. https://hongjiangyang.github.io/brain-atlas/ (include access date). Cite the original Allen dataset, atlas version and experiment IDs separately. See <a href="https://alleninstitute.org/terms-of-use/">provider terms</a> before redistribution.</p>
  <p>V2.0 · Structure browser, layer styling, region picking, PNG and CSV export, shareable views. <a href="../">Author homepage</a></p>`
  dialog.append(button('Close',()=>dialog.close()));app.append(dialog)
+ fluorescenceButton=button('Fluorescence Mode',()=>setFluorescence(!fluorescence.value),'Simulated lighting only. No measured fluorescence.')
+ fluorescenceButton.className='wb-fl'
+ fluorescenceButton.setAttribute('aria-pressed','false')
  actions.append(button('Directory',()=>app.classList.toggle('wb-hide')),
  button('Controls',()=>app.classList.toggle('wb-quiet')),
  button('Theme',()=>app.classList.toggle('wb-light')),
- button('PNG 2K',async()=>{const blob=await ctx.api.image(2048);if(!blob)throw Error('Rendering unavailable');const url=URL.createObjectURL(blob);download(url,'scene.png');setTimeout(()=>URL.revokeObjectURL(url),6000)},'Render 2048 px wide without interface'),
+ fluorescenceButton,button('PNG 2K',async()=>{const blob=await ctx.api.image(2048);if(!blob)throw Error('Rendering unavailable');const url=URL.createObjectURL(blob);download(url,'scene.png');setTimeout(()=>URL.revokeObjectURL(url),6000)},'Render 2048 px wide without interface'),
  button('CSV',csv,'Export selected regions or displayed targets'),button('Share',share,'Copy view link'),button('About',()=>dialog.showModal()))
  app.querySelector('header').after(actions)
  app.classList.add('wb')

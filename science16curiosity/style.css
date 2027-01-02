@@ -177,3 +177,5 @@ progress{height:3px}
  #result-art{margin:10px auto}
  .result-actions button.primary{padding:12px}
 }
+
+.associations{font-size:13px;color:#52685f;line-height:1.9;text-wrap:balance}.associations span{white-space:nowrap}

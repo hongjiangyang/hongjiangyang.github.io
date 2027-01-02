@@ -1,4 +1,4 @@
-export const VERSION='8.0';
+export const VERSION='9.0';
 // Endpoint names are the single source for the four-letter type codes.
 export const endpointWords=[['Reflection','Dialogue'],['Observation','Experimentation'],['Context','Modeling'],['Branching','Following']];
 export const endpointLetters=endpointWords.map(pair=>pair.map(word=>word[0]));

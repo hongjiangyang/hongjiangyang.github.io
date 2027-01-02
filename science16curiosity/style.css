@@ -105,3 +105,75 @@ header button{padding:8px 4px}
 #result-card{padding-bottom:24px}
 #result .result-actions{margin:16px auto}
 #action-status:empty,body:has(#result:not([hidden])) footer{display:none}
+
+/* V9 */
+body{background:#faf8f2;color:#203c37}
+header{border:0;padding-block:20px}
+button.primary{background:#285f53;border-radius:13px;box-shadow:none}
+.hero{grid-template-areas:"title art" "launch art";gap:0 6%;grid-template-columns:38% 56%;padding:60px 0}
+.welcome{grid-area:title;align-self:end}
+.launch{grid-area:launch;align-self:start}
+.hero-art{grid-area:art}
+.hero h1{margin:0;font-size:clamp(38px,4.4vw,68px);font-weight:500}
+.hero .lead{margin:18px 0 6px;color:#546960}
+.hero .cover{box-shadow:0 12px 24px #49381d0c;margin:0}
+.hero .cover img{aspect-ratio:1.25}
+.editions{background:none;padding:0;gap:22px;margin:19px 0 10px}
+.editions button,.editions button[aria-pressed=true]{flex:none;padding:8px 0;background:none;border-radius:0;box-shadow:none;color:#62736a;border-bottom:2px solid transparent}
+.editions button[aria-pressed=true]{color:#185b4e;border-color:currentColor;font-weight:700}
+#pitch{font-size:14px;margin:8px 0}
+.hero .facts,.hero .muted{font-size:12px;color:#63736a;margin:10px 0}
+#start{margin-top:4px;padding:15px 42px}
+.gallery-section{border-top:1px solid #deddd2;padding:24px 0}
+.gallery-section summary{cursor:pointer;text-align:center;font:18px var(--book)}
+.guide-scale{background:none;padding:10px 0}
+#page-label,#other,.result-actions button:not(.primary){background:none;border:0;color:#285f53;padding:6px 0;font-weight:500}
+.progress-head{align-items:center;font-size:13px}
+progress{height:3px}
+.sticky{background:#faf8f2f7;padding:5px 0}
+#trail{margin:14px 0}
+#scene{border-radius:8px;margin:15px 0 22px}
+#quiz-title{font-weight:500;margin:0 0 10px}
+#quiz .scenario-intro{border:0;padding:0;margin:0 0 12px;background:none;line-height:1.8;font-size:16px}
+#quiz fieldset{padding:25px 0 22px;border-color:#e8e4da}
+#quiz legend{font-weight:550;line-height:1.6}
+#quiz .endpoints span{color:#34483f}
+.scale .orb,.scale.decorative i{border:1.7px solid var(--circle);background:none;box-shadow:none;opacity:.76}
+.choice input:checked+.orb{background:var(--circle);opacity:1;outline:1px solid var(--circle);outline-offset:3px}
+.choice input:checked+.orb::after{font-size:11px;line-height:1}
+.scale-labels{font-size:12px;color:#687871}
+@media(hover:hover){.choice:hover input:not(:checked)+.orb{background:color-mix(in srgb,var(--circle) 10%,transparent)}}
+#result-card{max-width:486px;padding:24px 36px 26px;border-radius:12px;background:linear-gradient(165deg,var(--bg),#fffdf8 74%);box-shadow:0 10px 36px #43351009;border:1px solid #6f746121;text-align:center}
+#result-card .eyebrow{font-size:11px;letter-spacing:.1em;margin:0;color:#536659}
+.result-top{display:flex;flex-direction:column-reverse;text-align:center}
+#result-art{width:clamp(146px,21vh,206px);margin:14px auto}
+.result-top h1{font-size:32px;line-height:1.3;font-weight:500}
+#family-label{font-size:11px}
+#result-english,#result-code{display:inline;font:italic 16px Georgia,serif;color:#536659}
+#result-code{margin-left:12px;font:600 14px monospace;letter-spacing:.16em;color:var(--accent)}
+#result-card #result-line{margin:16px auto 20px;color:#284a42;font-size:17px}
+#bars{border-top:1px solid #deddd2;padding-top:4px}
+.bar-row{margin:13px 0 0}
+.bar-label{font-size:13px;color:#5c6d65}
+.track{height:3px;margin-top:8px}
+.track b{width:10px;height:10px;top:-3.5px;border-width:2px}
+.track::before{top:-3px;height:9px}
+#letter{margin:38px auto 24px;max-width:460px;padding:0 8px}
+#letter h2{text-align:center;letter-spacing:.1em;font-size:22px;font-weight:500}
+#letter p{font-size:16px;line-height:1.95;color:#34483f;margin:12px 0}
+#result .result-actions{gap:20px;align-items:center}
+#other{display:block;margin:16px auto 40px;font-size:14px}
+@media(max-width:800px){
+ .hero{grid-template-areas:"title" "art" "launch";grid-template-columns:100%;text-align:center;gap:22px;padding:24px 0}
+ .hero h1{font-size:clamp(36px,10vw,48px)}
+ .hero .lead{margin:12px 0 0}
+ .hero-art{margin:4px auto;width:93%}
+ .hero .cover img{aspect-ratio:1.78}
+ .editions{margin:0 auto;justify-content:center}
+ #pitch{margin:10px auto}
+ #result-card{padding:17px 20px 24px}
+ .result-top h1{font-size:28px}
+ #result .result-actions{gap:15px}
+ #result-art{margin:10px auto}
+ .result-actions button.primary{padding:12px}
+}

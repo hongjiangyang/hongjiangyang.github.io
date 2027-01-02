@@ -34,8 +34,8 @@
     if(window.caches) caches.open(prefix).then(cache=>cache.put(new URL('connectivity/cache/'+id,location.href),new Response(JSON.stringify(record)))).catch(()=>{})
     return data
   }
-  async function backup(id,structures,signal){
-    try{
+  async function backup(id,structures,signal,useCache=true){
+    if(useCache)try{
       const cache=await caches.open(prefix)
       const hit=await cache.match(new URL('connectivity/cache/'+id,location.href))
       if(hit)return decode(await hit.json(),id,structures,'Browser cache')
@@ -48,11 +48,19 @@
     return decode(await new Response(body).json(),id,structures,'Atlas snapshot')
   }
   window.getProjectionRows=async(id,signal)=>{
+    const mode=document.querySelector('#projection-source')?.value||'local'
     const structures=new Set((await catalog()).structures)
-    const mode=document.querySelector('#projection-source')?.value||'auto'
     const timed=ms=>AbortSignal.any([signal,AbortSignal.timeout(ms)])
+    // Stable default for ordinary queries and links opened in a fresh tab.
+    if(mode==='local'){
+      try{return await backup(id,structures,timed(20000),false)}
+      catch(error){
+        signal.throwIfAborted()
+        throw Error('Experiment '+id+' 路 Atlas file unavailable. Retry or select Allen live only.')
+      }
+    }
     let error
-    if(mode!=='saved'){
+    if(mode==='live'||mode==='auto'){
       for(const compact of [true,false]){
         try{return await live(id,structures,timed(mode==='live'?24000:9000),compact)}
         catch(e){signal.throwIfAborted();error=e}
@@ -62,6 +70,6 @@
       try{return await backup(id,structures,timed(9000))}
       catch(e){signal.throwIfAborted();error??=e}
     }
-    throw Error('Experiment '+id+' · '+error.message+'. '+(mode==='live'?'Try Auto for saved data.':'No usable saved data. Retry Allen live.'))
+    throw Error('Experiment '+id+' 路 '+error.message+'. '+(mode==='live'?'Try Auto for saved data.':'No usable saved data. Retry Allen live.'))
   }
 })()

@@ -15,7 +15,7 @@ function button(name,fn,title=name){
  b.onclick=async()=>{try{await fn()}catch(error){tell(error.message)}}
  return b
 }
-let timer,preferred='auto'
+let timer,preferred='local'
 function tell(text){
  clearTimeout(timer)
  status.textContent=text
@@ -46,15 +46,23 @@ function renderLayers(){
    source.id='projection-source'
    source.style.cssText='width:100%;padding:8px;background:var(--bg);color:var(--text);margin:8px 0'
    source.setAttribute('aria-label','Projection data source')
-   for(const [value,label] of [['auto','Auto · live first'],['live','Allen live only'],['saved','Saved data only']]){
+   for(const [value,label] of [['local','Local atlas · default'],['auto','Auto · live first'],['live','Allen live only'],['saved','Saved data only']]){
     source.add(new Option(label,value))
    }
    source.value=preferred
    source.onchange=()=>preferred=source.value
    layers.append(el('h3','Projection data'),source)
+   const refresh=button('Refresh from Allen',()=>{
+    const submit=document.querySelector('.connection-load')
+    if(!submit||submit.disabled)return tell('Choose an experiment first.')
+    // The original query handler reads the selector before the async fetch.
+    source.value='live'
+    try{submit.click()}finally{source.value=preferred}
+   },'Query Allen for the current experiment and save a copy in this browser')
+   layers.append(refresh)
    const result=ctx.connection
    if(result)layers.append(el('p','Displayed · '+result.experiment.id+' · '+result.targets.length+' targets'),el('h3',result.dataSource),el('p',new Date(result.retrieved).toISOString().slice(0,19).replace('T',' ')+' UTC'))
-   layers.append(el('p','CSV exports the displayed result. Saved data uses this browser’s previous queries or 185 bundled experiment snapshots.'))
+   layers.append(el('p','Local atlas reads the published snapshot. Refresh queries Allen once. Saved data uses browser updates first. CSV exports the displayed result.'))
    return
  }
  const line=el('div',null,'wb-row')
@@ -217,7 +225,7 @@ function mount(){
  <h3>Data and processing</h3>
  <p>Mouse · Allen CCF 2017. <a href="https://portal.brain-map.org/">Allen Institute</a>. Compressed OBJ surfaces, transformed for display. Composite labels may represent multiple structures.</p>
  <p>Human · DHBAv2 gyral 2025. Smoothed display surfaces. <a href="human-atlas/provenance.json">Annotation, terminology and processing</a>.</p>
- <p>Connectivity · <a href="connectivity/catalog.json">Allen experiment catalog</a> retrieved 2026-09-14. ProjectionStructureUnionize records are queried live with a validated per-experiment fallback. <a href="connectivity/snapshots/README.txt">Snapshot provenance</a>. CSV reports the data source and retrieval time. CSV contains the displayed top targets, ranked by bilateral value. Blank hemisphere cells indicate missing data. Projection volume is in mm³. Density and normalized volume are ratios. Axonal labeling does not measure synaptic strength.</p>
+ <p>Connectivity · <a href="connectivity/catalog.json">Allen experiment catalog</a> retrieved 2026-09-14. All 2,331 experiments have local ProjectionStructureUnionize summary data. Local atlas never calls Allen. Refresh requests the selected experiment from Allen and caches it in this browser when available. The published dataset stays unchanged. <a href="connectivity/snapshots/README.txt">Snapshot provenance</a>. CSV reports the data source and retrieval time. CSV contains the displayed top targets, ranked by bilateral value. Blank hemisphere cells indicate missing data. Projection volume is in mm³. Density and normalized volume are ratios. Axonal labeling does not measure synaptic strength.</p>
  <h3>Citation</h3><p>Yang, H. Brain Atlas v2.0. https://hongjiangyang.github.io/brain-atlas/ (include access date). Cite the original Allen dataset, atlas version and experiment IDs separately. See <a href="https://alleninstitute.org/terms-of-use/">provider terms</a> before redistribution.</p>
  <p>V2.0 · Structure browser, layer styling, region picking, PNG and CSV export, shareable views. <a href="../">Author homepage</a></p>`
  dialog.append(button('Close',()=>dialog.close()));app.append(dialog)

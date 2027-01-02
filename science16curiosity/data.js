@@ -1,4 +1,4 @@
-export const VERSION='7.0';
+export const VERSION='8.0';
 // Endpoint names are the single source for the four-letter type codes.
 export const endpointWords=[['Reflection','Dialogue'],['Observation','Experimentation'],['Context','Modeling'],['Branching','Following']];
 export const endpointLetters=endpointWords.map(pair=>pair.map(word=>word[0]));
@@ -353,8 +353,11 @@ export const scenarios=[
     ]
   }
 ];
+export function makeBank(scenarios){
 const axisCounts=[0,0,0,0];
-export const questions=scenarios.flatMap(s=>s.questions.map(q=>{const n=axisCounts[q.axis]++,flip=(n+q.axis)%2===1;return {id:q.id,scenario:s.id,axis:q.axis,text:q.text,left:flip?q.b:q.a,right:flip?q.a:q.b,sign:flip?-1:1};}));
+return scenarios.flatMap(s=>s.questions.map(q=>{const n=axisCounts[q.axis]++,flip=(n+q.axis)%2===1;return {id:q.id,scenario:s.id,axis:q.axis,text:q.text,left:flip?q.b:q.a,right:flip?q.a:q.b,sign:flip?-1:1};}));
+}
+export const questions=makeBank(scenarios)
 export const families=[
  {name:'寻迹家族',color:'#36857d',bg:'#e7f2eb',line:'从一件真实发生的事，打开探索的入口。',names:['漫游观察家','寻踪观察者','线索联络员','共同寻踪者'],en:['Wandering Observer','Trail Observer','Clue Connector','Shared Tracker']},
  {name:'推演家族',color:'#8160ae',bg:'#eee8f6',line:'把零散的信息，连成值得推敲的想法。',names:['灵感漫游者','逻辑解谜者','观点连接者','思路合伙人'],en:['Idea Wanderer','Logic Explorer','Perspective Weaver','Thinking Partner']},
@@ -363,7 +366,7 @@ export const families=[
 ];
 export const types=families.flatMap((f,fi)=>f.names.map((name,k)=>({id:fi*4+k,name,english:f.en[k],family:fi,bits:[k>>1,fi>>1,fi%2,k%2]})));
 
-export function score(answers){return axes.map((_,axis)=>{const items=questions.filter(q=>q.axis===axis);if(items.some(q=>!Number.isInteger(answers[q.id])||Math.abs(answers[q.id])>3))throw Error('Please complete every question.');return items.reduce((s,q)=>s+answers[q.id]*q.sign,0)/(items.length*3);});}
+export function score(answers,bank=questions){return axes.map((_,axis)=>{const items=bank.filter(q=>q.axis===axis);if(items.some(q=>!Number.isInteger(answers[q.id])||Math.abs(answers[q.id])>3))throw Error('Please complete every question.');return items.reduce((s,q)=>s+answers[q.id]*q.sign,0)/(items.length*3);});}
 export function classify(scores,ties={}){const bits=scores.map((v,i)=>v===0?ties[i]:Number(v>0));if(bits.some(v=>v!==0&&v!==1))return null;return types.find(t=>t.bits.every((v,i)=>v===bits[i]));}
 export function clarity(scores){return Math.round(scores.reduce((s,v)=>s+Math.abs(v),0)/4*100);}
 export function journey(t){const [a,b,c,d]=t.bits;const start=[['你常先自己理一理已有线索','你常先自己做一点小尝试'],['你常从交谈中拼出下一步','你常和别人边尝试边交换发现']][a][b];return start+'，'+(c?'把现象连成解释':'用实际经历建立理解')+'；'+(d?'有了新线索，仍愿意沿当前问题走一段。':'新问题出现时，也愿意转入另一条路。');}

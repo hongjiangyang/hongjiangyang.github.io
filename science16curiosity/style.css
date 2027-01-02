@@ -83,3 +83,20 @@ header{border-bottom:1px solid #163d3620}
 #scene,.record{animation:arrive .5s ease-out}
 @keyframes arrive{from{opacity:.55;transform:translateY(6px)}}
 }
+
+/* V8 */
+.editions{display:flex;padding:4px;background:#ede9dd;border-radius:28px;margin:24px 0 12px;max-width:352px}
+.editions button{flex:1;font-size:15px;padding:12px 4px;border:none;border-radius:24px;background:transparent;color:#475954;cursor:pointer}
+.editions button[aria-pressed=true]{background:#175b52;color:white;box-shadow:0 2px 6px #162f2920}
+#pitch{font-size:15px;line-height:1.75;max-width:27em;margin:10px 0;color:#384f4c}
+.hero .facts{margin:14px 0}
+#switch{margin-left:auto;margin-right:12px;color:#1c6459}
+body[data-mode="life"] #scene{background-image:url(assets/life8.webp);background-size:100% 610%}
+body[data-mode="life"] #scene{background-position:center calc(1% + var(--pos) * .98)}
+@media(max-width:700px){
+body[data-mode="life"] #scene{background-size:auto 610%}
+#switch{margin-right:0}
+header button{padding:8px 4px}
+}
+@media(min-width:801px){.hero{padding-block:48px}}
+#trail button.here,#trail button.past{background:transparent;border-color:transparent}

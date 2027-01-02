@@ -100,3 +100,8 @@ header button{padding:8px 4px}
 }
 @media(min-width:801px){.hero{padding-block:48px}}
 #trail button.here,#trail button.past{background:transparent;border-color:transparent}
+
+#result-card #result-line{font:500 clamp(16px,2vw,19px)/1.6 var(--book);color:var(--accent);text-align:center;margin:14px 0 22px;text-wrap:balance}
+#result-card{padding-bottom:24px}
+#result .result-actions{margin:16px auto}
+#action-status:empty,body:has(#result:not([hidden])) footer{display:none}

@@ -37,22 +37,22 @@ $('#about').onclick=()=>modal(`<h2>关于测试</h2>
 <p class="muted">回答不会上传，刷新或关闭页面后即清除。</p>`);
 $('#gallery').innerHTML=families.map((f,i)=>`<div class="family-group" style="--accent:${f.color};--bg:${f.bg}"><h3 style="color:${f.color}">${marks[i]}　${f.name}</h3><p>${f.line}</p><div class="type-grid">${types.filter(t=>t.family===i).map(t=>`<button class="type-tile" data-type="${t.id}">${portrait(t.id)}<b>${t.name}</b><small>${code(t)}</small></button>`).join('')}</div></div>`).join('');
 const associations={
- ROCB:['徐霞客','汪曾祺','迈克尔·佩林'],
- ROCF:['法布尔','理查德·道金斯','达尔文'],
- DOCB:['蒲松龄','陈晓卿','三毛'],
- DOCF:['柯南·道尔','肯·伯恩斯','阿加莎·克里斯蒂'],
- ROMB:['安徒生','宫崎骏','博尔赫斯'],
- ROMF:['开普勒','陶哲轩','拉马努金'],
- DOMB:['卡尔维诺','马友友','钱锺书'],
- DOMF:['玻尔','罗杰·彭罗斯','海森堡'],
- RECB:['马蒂斯','草间弥生','米罗'],
- RECF:['齐白石','郎朗','葛饰北斋'],
- DECB:['卓别林','周星驰','巴斯特·基顿'],
- DECF:['弗雷德·阿斯泰尔','申雪','金杰·罗杰斯'],
- REMB:['达·芬奇','詹姆斯·戴森','尼古拉·特斯拉'],
- REMF:['巴赫','高德纳','巴贝奇'],
- DEMB:['乔治·梅里爱','蔡国强','沃尔特·迪士尼'],
- DEMF:['高迪','诺曼·福斯特','扎哈·哈迪德']
+ ROCB:['徐霞客','三毛','大卫·爱登堡'],
+ ROCF:['卡哈尔','珍妮·古道尔','达尔文'],
+ DOCB:['蒲松龄','余华','J.K. 罗琳'],
+ DOCF:['司马迁','梁思成','阿加莎·克里斯蒂'],
+ ROMB:['李清照','宫崎骏','安徒生'],
+ ROMF:['孟德尔','陶哲轩','埃米·诺特'],
+ DOMB:['钱锺书','马友友','林徽因'],
+ DOMF:['杨振宁','克里克','杜德纳'],
+ RECB:['齐白石','草间弥生','毕加索'],
+ RECF:['王羲之','郎朗','屠呦呦'],
+ DECB:['卓别林','周星驰','朱莉娅·查尔德'],
+ DECF:['申雪','赵宏博','金杰·罗杰斯'],
+ REMB:['达·芬奇','张衡','阿达·洛夫莱斯'],
+ REMF:['特斯拉','居里夫人','巴甫洛夫'],
+ DEMB:['沃尔特·迪士尼','蔡国强','蕾切尔·卡森'],
+ DEMF:['贝聿铭','詹姆斯·卡梅隆','扎哈·哈迪德']
 }
 $('#gallery').onclick=e=>{const b=e.target.closest('[data-type]');if(!b)return;const t=types[+b.dataset.type];modal(`${portrait(t.id)}<p>「${quotes[t.id]}」</p><p>${profiles[t.id][1]}</p><h2>${t.name} · ${code(t)}</h2><p>${t.english} / ${families[t.family].name}</p><p class="associations">让人想起　${associations[code(t)].map(name=>`<span>${name}</span>`).join(" · ")}</p>${axes.map((a,i)=>`<p><b>${t.bits[i]?a.right:a.left}</b>：${a.detail[t.bits[i]]}</p>`).join('')}<p>这些是偏好组合的描述，不是能力或职业适配评价。</p>`);};
 $('#start').onclick=resume;$('#begin').onclick=()=>{show('quiz');render();};
